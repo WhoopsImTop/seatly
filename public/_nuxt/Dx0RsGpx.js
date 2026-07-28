@@ -1,0 +1,1 @@
+import{m as a,V as n,t as e}from"./CEfplFV1.js";const i=a(()=>{const t=n();if(t.hydrate(),!t.isAuthenticated)return e("/login");if(!t.tenant)return t.isPlatformAdmin?e("/platform"):e("/login")});export{i as default};
