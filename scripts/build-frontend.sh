@@ -91,12 +91,18 @@ if [[ ! -f "$PUBLIC/index.php" ]]; then
   exit 1
 fi
 
+if [[ ! -f "$PUBLIC/200.html" ]]; then
+  echo "error: public/200.html missing (SPA deep-link fallback will fail)" >&2
+  exit 1
+fi
+
 if [[ ! -f "$PUBLIC/index.html" ]]; then
-  echo "error: public/index.html missing (SPA fallback will fail)" >&2
+  echo "error: public/index.html missing" >&2
   exit 1
 fi
 
 echo "==> done"
-echo "    SPA:     $PUBLIC/index.html"
-echo "    assets:  $PUBLIC/_nuxt/"
-echo "    Laravel: $PUBLIC/index.php"
+echo "    SPA shell: $PUBLIC/200.html"
+echo "    home:      $PUBLIC/index.html"
+echo "    assets:    $PUBLIC/_nuxt/"
+echo "    Laravel:   $PUBLIC/index.php"
